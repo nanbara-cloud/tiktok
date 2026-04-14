@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成果報酬型TikTok運用 | H2technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #FF2D55;
+  --pink-dark: #D91E40;
+  --teal: #00BCD4;
+  --black: #0A0A0A;
+  --gray: #F5F5F5;
+  --gray2: #E8E8E8;
+  --text: #1A1A1A;
+  --text-light: #666;
+  --white: #FFFFFF;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Noto Sans JP',sans-serif;
+  color:var(--text);
+  background:var(--white);
+  overflow-x:hidden;
+  font-size:17px;
+  line-height:1.75;
+}
+
+/* ── Particles ── */
+.particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.particle {
+  position:absolute; border-radius:50%; opacity:0;
+  animation:floatP linear infinite;
+}
+@keyframes floatP {
+  0%   { opacity:0; transform:translateY(0) scale(0); }
+  10%  { opacity:.55; }
+  90%  { opacity:.25; }
+  100% { opacity:0; transform:translateY(-100vh) scale(1.4); }
+}
+
+/* ── Reveal ── */
+.reveal { opacity:0; transform:translateY(44px); transition:opacity .72s cubic-bezier(.22,1,.36,1), transform .72s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:.1s; }
+.d2 { transition-delay:.2s; }
+.d3 { transition-delay:.3s; }
+.d4 { transition-delay:.4s; }
+
+/* ═══ HERO ═══ */
+.hero {
+  background:linear-gradient(160deg,#060606 0%,#1a0008 55%,#080808 100%);
+  min-height:100vh; display:flex; align-items:center;
+  position:relative; overflow:hidden; padding:100px 64px;
+}
+.hero-glow1 {
+  position:absolute; top:-15%; right:-4%;
+  width:820px; height:820px;
+  background:radial-gradient(circle,rgba(255,45,85,.22) 0%,transparent 65%);
+  animation:pulse 6s ease-in-out infinite; pointer-events:none;
+}
+.hero-glow2 {
+  position:absolute; bottom:-25%; left:-6%;
+  width:620px; height:620px;
+  background:radial-gradient(circle,rgba(0,188,212,.12) 0%,transparent 65%);
+  animation:pulse 8s ease-in-out 2s infinite; pointer-events:none;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.18);opacity:.65;} }
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,45,85,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,85,.035) 1px,transparent 1px);
+  background-size:65px 65px;
+  animation:gridMove 22s linear infinite; pointer-events:none;
+}
+@keyframes gridMove { to { background-position:65px 65px; } }
+.hero-inner { max-width:1160px; margin:0 auto; position:relative; z-index:1; width:100%; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,45,85,.15); border:1px solid rgba(255,45,85,.55);
+  color:var(--pink); font-size:16px; font-weight:700;
+  padding:9px 24px; border-radius:30px; margin-bottom:34px;
+  animation:fiu .7s ease both; letter-spacing:.05em;
+}
+.hero-sub { color:rgba(255,255,255,.55); font-size:18px; margin-bottom:14px; animation:fiu .7s .1s ease both; letter-spacing:.08em; }
+.hero-title {
+  font-size:clamp(54px,8vw,108px); font-weight:900; color:var(--white);
+  line-height:1.1; margin-bottom:30px; animation:fiu .7s .2s ease both;
+}
+.hero-title .ac { color:var(--pink); }
+.hero-title .mn { font-family:'Montserrat',sans-serif; }
+.hero-copy { font-size:24px; font-weight:700; color:rgba(255,255,255,.85); margin-bottom:56px; animation:fiu .7s .3s ease both; line-height:1.75; }
+.hero-stats { display:flex; gap:22px; flex-wrap:wrap; animation:fiu .7s .4s ease both; }
+.hstat {
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+  border-radius:16px; padding:26px 38px; text-align:center;
+  backdrop-filter:blur(12px); transition:border-color .3s,transform .3s;
+}
+.hstat:hover { border-color:rgba(255,45,85,.55); transform:translateY(-5px); }
+.hstat-num { font-family:'Montserrat',sans-serif; font-size:48px; font-weight:900; color:var(--white); line-height:1; }
+.hstat-num .u { font-family:'Noto Sans JP',sans-serif; font-size:20px; color:var(--pink); }
+.hstat-lbl { font-size:14px; color:rgba(255,255,255,.48); margin-top:6px; }
+@keyframes fiu { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+
+/* ═══ SECTION ═══ */
+.sec { padding:104px 64px; }
+.si { max-width:1160px; margin:0 auto; width:100%; }
+.slabel {
+  font-family:'Montserrat',sans-serif; font-size:12px; font-weight:900;
+  letter-spacing:.25em; color:var(--pink); text-align:center; margin-bottom:14px; text-transform:uppercase;
+}
+.stitle { font-size:clamp(30px,4vw,48px); font-weight:900; text-align:center; margin-bottom:68px; line-height:1.45; }
+.stitle .ac { color:var(--pink); }
+.divider { height:3px; background:linear-gradient(90deg,var(--pink),var(--teal),var(--pink)); opacity:.22; }
+
+/* ═══ PAIN ═══ */
+.pain-bg { background:#F1FBFC; }
+.pain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:980px; margin:0 auto; }
+.pain-card {
+  background:var(--white); border-radius:14px; padding:26px 28px;
+  font-size:18px; font-weight:700; line-height:1.65;
+  box-shadow:0 3px 22px rgba(0,0,0,.07); border-left:5px solid var(--pink);
+  transition:transform .25s,box-shadow .25s;
+}
+.pain-card:hover { transform:translateY(-6px); box-shadow:0 12px 36px rgba(0,0,0,.13); }
+.pain-card b { color:var(--pink); }
+
+/* ═══ BRIDGE ═══ */
+.bridge {
+  background:var(--black); padding:80px 64px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.bridge::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center,rgba(255,45,85,.1) 0%,transparent 68%);
+  animation:pulse 5s ease-in-out infinite;
+}
+.bridge p {
+  font-size:clamp(28px,4.8vw,58px); font-weight:900; color:var(--white);
+  position:relative; z-index:1; line-height:1.5;
+}
+.bridge .br { color:var(--pink); }
+.bridge-line {
+  width:360px; height:4px;
+  background:linear-gradient(90deg,transparent,var(--pink),transparent);
+  margin:22px auto 0; border-radius:2px;
+  animation:shim 2.6s ease-in-out infinite;
+}
+@keyframes shim { 0%,100%{opacity:.55;} 50%{opacity:1;} }
+
+/* ═══ FEATURES ═══ */
+.ftr-wrap { display:flex; flex-direction:column; gap:38px; }
+.ftr-card {
+  display:grid; grid-template-columns:210px 1fr;
+  border-radius:22px; overflow:hidden;
+  box-shadow:0 6px 44px rgba(0,0,0,.1);
+  transition:transform .3s,box-shadow .3s;
+}
+.ftr-card:hover { transform:translateY(-6px); box-shadow:0 18px 60px rgba(0,0,0,.15); }
+.ftr-side {
+  background:linear-gradient(180deg,var(--pink) 0%,#bf193a 100%);
+  color:var(--white); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:44px 18px; gap:16px; flex-shrink:0;
+}
+.ftr-side .fl { font-family:'Montserrat',sans-serif; font-size:21px; font-weight:900; letter-spacing:.06em; }
+.ftr-side .fs { font-size:12px; opacity:.75; letter-spacing:.08em; }
+.ftr-side .fbg {
+  background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45);
+  border-radius:8px; padding:5px 18px; font-size:13px; font-weight:700; letter-spacing:.08em;
+}
+.ftr-body { background:var(--white); padding:52px 60px; }
+.ftr-body h3 { font-size:30px; font-weight:900; margin-bottom:22px; line-height:1.4; }
+.price-huge {
+  font-family:'Montserrat',sans-serif; font-size:88px; font-weight:900;
+  line-height:1; color:var(--black); margin-bottom:12px;
+}
+.price-huge .eq { font-size:44px; color:var(--text-light); margin:0 8px; }
+.price-huge .yen { font-family:'Noto Sans JP',sans-serif; font-size:32px; color:var(--text); }
+.pnote { font-size:15px; color:var(--text-light); margin-bottom:24px; }
+.gtag {
+  display:inline-block; background:#FFF0F3;
+  border:1.5px solid rgba(255,45,85,.3); color:var(--pink);
+  font-weight:900; font-size:17px; padding:13px 26px; border-radius:10px;
+}
+/* compare bars */
+.cmp { display:flex; align-items:flex-end; gap:32px; margin:22px 0; }
+.cmp-col { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.cmp-bar {
+  width:110px; border-radius:10px 10px 0 0;
+  display:flex; align-items:flex-start; justify-content:center;
+  padding-top:16px; font-family:'Montserrat',sans-serif;
+  font-weight:900; font-size:22px; color:var(--white);
+}
+.bar-big   { height:250px; background:linear-gradient(180deg,#555 0%,#1a1a1a 100%); }
+.bar-small { height:76px;  background:linear-gradient(180deg,var(--pink) 0%,#c01a3a 100%); }
+.cmp-lbl { font-size:15px; font-weight:700; text-align:center; }
+.cmp-sub { font-size:13px; color:var(--text-light); text-align:center; }
+.cmp-arr { font-size:46px; color:var(--pink); align-self:center; margin-bottom:40px; }
+.cmp-tag {
+  background:var(--pink); color:var(--white); font-size:15px; font-weight:900;
+  padding:10px 18px; border-radius:9px; text-align:center; line-height:1.55;
+}
+.note-b { font-size:17px; font-weight:700; margin-top:22px; }
+.note-b u { text-decoration-color:var(--pink); }
+
+/* ═══ WHY ═══ */
+.why-bg { background:var(--gray); }
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.why-card {
+  background:var(--white); border-radius:18px; overflow:hidden;
+  box-shadow:0 4px 26px rgba(0,0,0,.08); transition:transform .3s,box-shadow .3s;
+}
+.why-card:hover { transform:translateY(-7px); box-shadow:0 16px 44px rgba(0,0,0,.14); }
+.why-head {
+  background:linear-gradient(135deg,var(--pink),#c01a3a);
+  color:var(--white); font-family:'Montserrat',sans-serif;
+  font-size:14px; font-weight:900; padding:16px 24px; letter-spacing:.1em;
+}
+.why-body { padding:30px 30px 36px; }
+.why-p { font-family:'Montserrat',sans-serif; font-size:46px; font-weight:900; color:var(--pink); line-height:1; margin-bottom:14px; }
+.why-p .u { font-family:'Noto Sans JP',sans-serif; font-size:18px; }
+.why-t { font-size:22px; font-weight:900; margin-bottom:14px; line-height:1.45; }
+.why-body p { font-size:15px; color:var(--text-light); line-height:1.8; }
+
+/* ═══ COST ═══ */
+.cost-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.cost-card { border-radius:18px; overflow:hidden; box-shadow:0 4px 30px rgba(0,0,0,.09); transition:transform .3s; }
+.cost-card:hover { transform:translateY(-6px); }
+.cost-hd { padding:18px 26px; font-size:15px; font-weight:900; letter-spacing:.07em; color:var(--white); }
+.ch-zero { background:#2e2e2e; }
+.ch-trans { background:#6D4FAF; }
+.ch-perf  { background:var(--pink); }
+.cost-bd { background:var(--gray); padding:30px 30px 36px; }
+.cost-ico { font-size:38px; margin-bottom:16px; }
+.cost-t { font-size:22px; font-weight:900; margin-bottom:12px; line-height:1.4; }
+.cost-d { font-size:15px; color:var(--text-light); line-height:1.85; }
+.cost-d b { color:var(--text); }
+.cost-sum {
+  margin-top:48px;
+  background:linear-gradient(135deg,#0A0A0A,#1a0008);
+  border-radius:18px; padding:44px 52px;
+  display:flex; align-items:center; gap:44px; color:var(--white);
+}
+.cost-sum-ico { font-size:56px; flex-shrink:0; }
+.cost-sum h3 { font-size:26px; font-weight:900; margin-bottom:12px; line-height:1.5; }
+.cost-sum p  { font-size:16px; color:rgba(255,255,255,.6); line-height:1.85; }
+.cost-sum .hl { color:var(--pink); font-weight:900; }
+
+/* ═══ SUPPORT ═══ */
+.sup-bg { background:var(--gray); }
+.sup-list { display:flex; flex-direction:column; gap:28px; }
+.sup-item {
+  display:grid; grid-template-columns:1fr 1fr; gap:44px;
+  background:var(--white); border-radius:18px; padding:44px 52px;
+  border-left:5px solid var(--pink); box-shadow:0 4px 26px rgba(0,0,0,.07);
+  align-items:center; transition:transform .3s;
+}
+.sup-item:hover { transform:translateX(7px); }
+.sup-badge {
+  display:inline-block; background:var(--pink); color:var(--white);
+  font-family:'Montserrat',sans-serif; font-size:13px; font-weight:900;
+  padding:5px 18px; border-radius:6px; margin-bottom:16px; letter-spacing:.1em;
+}
+.sup-item h3 { font-size:23px; font-weight:900; line-height:1.55; }
+.sup-item p  { font-size:16px; color:var(--text-light); line-height:1.85; }
+
+/* ═══ COUNT ═══ */
+.cnt-bg { background:#FFF5F7; }
+.cnt-note {
+  text-align:center; font-size:19px; font-weight:700; line-height:1.95;
+  background:var(--white); border-radius:14px; padding:32px 44px;
+  box-shadow:0 3px 18px rgba(0,0,0,.06); margin-bottom:52px;
+}
+.cnt-note b { color:var(--pink); }
+.cnt-layout { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start; }
+.cnt-box { background:var(--white); border-radius:16px; padding:38px; box-shadow:0 3px 20px rgba(0,0,0,.06); }
+.cnt-box h3 { font-size:19px; font-weight:900; border-left:4px solid var(--pink); padding-left:14px; margin-bottom:24px; }
+.rtbl { width:100%; border-collapse:collapse; font-size:16px; }
+.rtbl td { padding:14px 20px; border:1px solid var(--gray2); }
+.rtbl td:first-child { background:var(--black); color:var(--white); font-weight:700; width:155px; }
+.fml-box { margin-top:24px; background:#FFF0F3; border:1.5px solid rgba(255,45,85,.25); border-radius:12px; padding:22px 26px; font-weight:700; font-size:16px; }
+.fml-box .fml { font-size:22px; font-weight:900; color:var(--pink); margin-top:6px; }
+/* calendar flow */
+.cal-flow { display:flex; align-items:stretch; gap:10px; flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; }
+.cal-step {
+  flex:1; min-width:110px;
+  background:var(--gray); border-radius:12px; padding:20px 14px;
+  text-align:center;
+}
+.cal-step.hi { background:#FFF0F3; border:2px solid var(--pink); }
+.cal-day { font-family:'Montserrat',sans-serif; font-size:28px; font-weight:900; color:var(--pink); line-height:1; }
+.cal-lbl { font-size:13px; font-weight:700; margin-top:8px; line-height:1.4; }
+.cal-arr { display:flex; align-items:center; color:var(--pink); font-size:22px; padding-top:10px; flex-shrink:0; }
+.cal-note { margin-top:22px; font-size:14px; color:var(--text-light); background:var(--gray); border-radius:10px; padding:16px 20px; line-height:1.8; }
+.cal-note b { color:var(--text); }
+
+/* ═══ CASES ═══ */
+.cas-bg { background:var(--black); position:relative; overflow:hidden; }
+.cas-bg::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 40% at 20% 50%,rgba(255,45,85,.09) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 80% 20%,rgba(0,188,212,.06) 0%,transparent 70%);
+}
+.cas-bg .stitle { color:var(--white); }
+.cas-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; position:relative; z-index:1; }
+.cas-card {
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+  border-radius:18px; padding:36px 38px; transition:border-color .3s,transform .3s,background .3s;
+}
+.cas-card:hover { border-color:rgba(255,45,85,.55); background:rgba(255,45,85,.06); transform:translateY(-6px); }
+.cas-badge {
+  display:inline-block; background:var(--pink); color:var(--white);
+  font-family:'Montserrat',sans-serif; font-size:12px; font-weight:900;
+  padding:4px 14px; border-radius:6px; letter-spacing:.08em; margin-bottom:10px;
+}
+.cas-name { font-size:26px; font-weight:900; color:var(--white); margin-bottom:5px; }
+.cas-tag  { font-size:14px; color:rgba(255,255,255,.4); margin-bottom:20px; }
+.cas-pts  { list-style:none; margin-bottom:24px; }
+.cas-pts li {
+  font-size:16px; color:rgba(255,255,255,.78);
+  padding:7px 0 7px 22px; position:relative;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.cas-pts li::before { content:'▶'; position:absolute; left:0; color:var(--pink); font-size:10px; top:11px; }
+.cas-pts li b { color:var(--pink); }
+.cas-res { background:rgba(255,45,85,.13); border:1px solid rgba(255,45,85,.32); border-radius:12px; padding:18px 24px; }
+.cas-res-lbl { font-size:14px; color:rgba(255,255,255,.55); margin-bottom:4px; }
+.cas-res-num { font-family:'Montserrat',sans-serif; font-size:40px; font-weight:900; color:var(--pink); line-height:1; }
+.cas-res-num .u { font-family:'Noto Sans JP',sans-serif; font-size:18px; }
+
+/* ═══ FLOW ═══ */
+.flo-list { max-width:780px; margin:0 auto; }
+.flo-item { display:grid; grid-template-columns:64px 24px 1fr; }
+.flo-nc   { display:flex; flex-direction:column; align-items:center; }
+.flo-cir  {
+  width:58px; height:58px; background:var(--pink); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Montserrat',sans-serif; font-size:21px; font-weight:900; color:var(--white);
+  flex-shrink:0; z-index:1; box-shadow:0 5px 18px rgba(255,45,85,.4); transition:transform .3s;
+}
+.flo-item:hover .flo-cir { transform:scale(1.12); }
+.flo-ln  { width:2px; flex:1; background:linear-gradient(to bottom,rgba(255,45,85,.6),rgba(255,45,85,.1)); margin:4px auto 0; }
+.flo-item:last-child .flo-ln { display:none; }
+.flo-bw  { padding:4px 0 48px 26px; }
+.flo-bw h3 { font-size:24px; font-weight:900; margin-bottom:10px; }
+.flo-bw p  { font-size:16px; color:var(--text-light); line-height:1.85; }
+
+/* ═══ SCHEDULE ═══ */
+.sch-bg { background:var(--gray); }
+.sch-block { margin-bottom:60px; }
+.sch-block:last-child { margin-bottom:0; }
+.sch-btitle { font-size:21px; font-weight:900; border-left:5px solid var(--pink); padding-left:18px; margin-bottom:34px; }
+.sch-tl { display:flex; align-items:center; gap:0; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+.sch-nd { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:126px; }
+.sch-ico {
+  width:64px; height:64px; background:var(--white); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+  box-shadow:0 3px 16px rgba(0,0,0,.1); border:2px solid var(--gray2);
+  transition:border-color .3s,transform .3s;
+}
+.sch-nd:hover .sch-ico { border-color:var(--pink); transform:scale(1.1); }
+.sch-lbl { font-size:14px; font-weight:700; text-align:center; line-height:1.45; }
+.sch-con { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:52px; margin-top:-30px; }
+.sch-ln  { width:38px; height:2px; background:var(--pink); }
+.sch-dtag { background:var(--pink); color:var(--white); font-size:11px; font-weight:700; padding:3px 9px; border-radius:6px; white-space:nowrap; }
+.sch-twrap { overflow-x:auto; }
+.sch-tbl { width:100%; min-width:650px; border-collapse:collapse; font-size:16px; }
+.sch-tbl th { background:var(--black); color:var(--white); padding:15px 20px; text-align:center; font-weight:700; }
+.sch-tbl td { padding:15px 20px; text-align:center; border:1px solid var(--gray2); }
+.sch-tbl td:first-child { text-align:left; font-weight:700; background:var(--white); }
+.sch-tbl td.pay { background:#FFF0F3; color:var(--pink); font-weight:900; }
+
+/* ═══ REVIEWS ═══ */
+.rev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.rev-card {
+  background:var(--white); border-radius:18px; padding:34px 32px;
+  box-shadow:0 4px 30px rgba(0,0,0,.09); border-top:4px solid var(--pink);
+  transition:transform .3s,box-shadow .3s;
+}
+.rev-card:hover { transform:translateY(-6px); box-shadow:0 14px 44px rgba(0,0,0,.14); }
+.rev-t { font-size:19px; font-weight:900; color:var(--pink); margin-bottom:7px; line-height:1.55; }
+.rev-f { font-size:14px; color:var(--text-light); margin-bottom:18px; }
+.rev-b { font-size:16px; line-height:1.9; }
+
+/* ═══ FAQ ═══ */
+.faq-bg { background:var(--gray); }
+.faq-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+.faq-card { background:var(--white); border-radius:14px; padding:30px 32px; box-shadow:0 2px 18px rgba(0,0,0,.05); transition:box-shadow .3s; }
+.faq-card:hover { box-shadow:0 10px 34px rgba(0,0,0,.11); }
+.faq-q { display:flex; gap:12px; align-items:flex-start; font-size:17px; font-weight:900; margin-bottom:14px; }
+.faq-q::before { content:'Q'; font-family:'Montserrat',sans-serif; font-weight:900; font-size:24px; color:var(--pink); line-height:1; flex-shrink:0; }
+.faq-a { font-size:15px; color:var(--text-light); line-height:1.85; padding-left:36px; }
+
+/* ═══ CTA ═══ */
+.cta {
+  background:linear-gradient(160deg,#0A0A0A 0%,#1a0008 100%);
+  text-align:center; padding:130px 64px; position:relative; overflow:hidden;
+}
+.cta::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center,rgba(255,45,85,.15) 0%,transparent 65%);
+  animation:pulse 5s ease-in-out infinite;
+}
+.cta-sub  { font-size:19px; color:rgba(255,255,255,.5); margin-bottom:20px; letter-spacing:.08em; position:relative; z-index:1; }
+.cta-main { font-size:clamp(32px,5vw,62px); font-weight:900; color:var(--white); margin-bottom:16px; line-height:1.3; position:relative; z-index:1; }
+.cta-sub2 { font-size:clamp(28px,4vw,50px); font-weight:900; color:var(--pink); position:relative; z-index:1; }
+.cta-ln   { width:290px; height:4px; background:var(--pink); margin:22px auto 0; border-radius:2px; }
+
+footer { background:var(--black); color:rgba(255,255,255,.3); text-align:center; padding:34px 64px; font-size:14px; letter-spacing:.06em; }
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .sec { padding:72px 28px; }
+  .pain-grid,.why-grid,.cost-grid,.cas-grid,.rev-grid,.faq-grid { grid-template-columns:1fr; }
+  .ftr-card,.sup-item,.cnt-layout { grid-template-columns:1fr; }
+  .ftr-side { flex-direction:row; flex-wrap:wrap; justify-content:center; padding:24px; }
+  .cost-sum { flex-direction:column; text-align:center; }
+  .hero { padding:80px 28px; }
+  .bridge { padding:64px 28px; }
+  .cta { padding:90px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="ptc"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">🎵 成果報酬型TikTok運用</div>
+    <p class="hero-sub">初期費用 &amp; 固定費用 0円！</p>
+    <h1 class="hero-title">
+      再生<span class="ac">ゼロ</span>なら<br>費用<span class="ac mn">0</span>
+    </h1>
+    <p class="hero-copy">「成果報酬だからリスクゼロ！<br>企業様の集客・採用を成功に導く」</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">90<span class="u">%超え</span></div><div class="hstat-lbl">顧客満足度</div></div>
+      <div class="hstat"><div class="hstat-num">29<span class="u">業種</span></div><div class="hstat-lbl">運用業種数</div></div>
+      <div class="hstat"><div class="hstat-num">0<span class="u">円</span></div><div class="hstat-lbl">1万再生未満は請求なし</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ PAIN ══ -->
+<section class="sec pain-bg">
+  <div class="si">
+    <p class="slabel reveal">PROBLEM</p>
+    <h2 class="stitle reveal">TikTokを活用して採用や集客を強化したい企業様、<br><span class="ac">このようなお悩みはございませんか？</span></h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal d1">成果が出るか<b>不安</b></div>
+      <div class="pain-card reveal d2"><b>初期費用が高い</b>から始められない</div>
+      <div class="pain-card reveal d3">企画のアイデアが<b>思いつかない</b></div>
+      <div class="pain-card reveal d1"><b>低コスト</b>で始めたい</div>
+      <div class="pain-card reveal d2">過去にやってみたが<b>うまくいかなかった</b></div>
+      <div class="pain-card reveal d3">企画や編集の<b>時間を取れない</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRIDGE ══ -->
+<section class="bridge">
+  <p class="reveal">そのお悩み、<span class="br">H2technology</span>にお任せください！</p>
+  <div class="bridge-line"></div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="sec">
+  <div class="si">
+    <p class="slabel reveal">FEATURE</p>
+    <h2 class="stitle reveal">TikTok運用の<span class="ac">特徴</span></h2>
+    <div class="ftr-wrap">
+      <div class="ftr-card reveal">
+        <div class="ftr-side">
+          <div class="fl">FEATURE</div>
+          <div class="fs">TikTok運用の特徴</div>
+          <div class="fbg">POINT 01</div>
+        </div>
+        <div class="ftr-body">
+          <h3>初期費用0円<br>完全成果報酬型で安心！</h3>
+          <div class="price-huge">1再生<span class="eq">=</span>6<span class="yen">円</span></div>
+          <p class="pnote">（税抜・上限あり）　投稿本数：10本　撮影回数：1回　契約期間：6ヶ月</p>
+          <div class="gtag">✓ 成果が出なければ、一切お金はいただきません！</div>
+        </div>
+      </div>
+      <div class="ftr-card reveal">
+        <div class="ftr-side">
+          <div class="fl">FEATURE</div>
+          <div class="fs">TikTok運用の特徴</div>
+          <div class="fbg">POINT 02</div>
+        </div>
+        <div class="ftr-body">
+          <h3>クリエイターに<br>すべてお任せ！</h3>
+          <div class="cmp">
+            <div class="cmp-col">
+              <div class="cmp-bar bar-big">約40h</div>
+              <div class="cmp-lbl">自社運用時</div>
+              <div class="cmp-sub">企画〜分析まで月40時間超</div>
+            </div>
+            <div class="cmp-arr">→</div>
+            <div class="cmp-col">
+              <div class="cmp-bar bar-small">3〜4h</div>
+              <div class="cmp-lbl">H2technologyへ依頼</div>
+              <div class="cmp-tag">撮影時間の<br>3〜4時間のみ！</div>
+            </div>
+          </div>
+          <p class="note-b">実績豊富なH2technologyにお任せいただければ、<u>担当者1名の人件費よりも安価で成果に繋がりやすい！</u></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY ══ -->
+<section class="sec why-bg">
+  <div class="si">
+    <p class="slabel reveal">REASON</p>
+    <h2 class="stitle reveal">H2technologyが選ばれる<span class="ac">3つの理由</span></h2>
+    <div class="why-grid">
+      <div class="why-card reveal d1">
+        <div class="why-head">REASON 1</div>
+        <div class="why-body">
+          <div class="why-p">1再生<span class="u">=</span>6円</div>
+          <div class="why-t">低リスクなSNS運用</div>
+          <p>費用は成果（再生）分のみ！完全成果報酬「1再生=6円」でリスクゼロのスタートが可能です。</p>
+        </div>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-head">REASON 2</div>
+        <div class="why-body">
+          <div class="why-t" style="margin-top:14px;">制作動画の無償提供</div>
+          <p>作成した動画はお渡しし二次利用など自由に使用可能。実質動画制作だけでも元が取れるプランです！</p>
+        </div>
+      </div>
+      <div class="why-card reveal d3">
+        <div class="why-head">REASON 3</div>
+        <div class="why-body">
+          <div class="why-p" style="font-size:32px;margin-bottom:10px;">合計1万再生未満<br><span style="font-family:Montserrat,sans-serif;font-size:52px;color:var(--pink);">0</span>円</div>
+          <div class="why-t">合計1万再生未満は0円</div>
+          <p>毎月の合計再生が1万未満ならその月の請求は0円！成果が出ないのに固定費が発生することはありません。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COST ══ -->
+<section class="sec">
+  <div class="si">
+    <p class="slabel reveal">COST</p>
+    <h2 class="stitle reveal">料金について<span class="ac">（お客様のご負担）</span></h2>
+    <div class="cost-grid">
+      <div class="cost-card reveal d1">
+        <div class="cost-hd ch-zero">初期費用・固定費用</div>
+        <div class="cost-bd">
+          <div class="cost-ico">🚫</div>
+          <div class="cost-t">初期費用・固定費用<br>一切なし</div>
+          <div class="cost-d">契約時の初期費用も、月額固定費用も<b>完全0円</b>。成果が出なければ費用は発生しません。</div>
+        </div>
+      </div>
+      <div class="cost-card reveal d2">
+        <div class="cost-hd ch-trans">撮影時の実費</div>
+        <div class="cost-bd">
+          <div class="cost-ico">📍</div>
+          <div class="cost-t">撮影時の交通費・<br>現場費用</div>
+          <div class="cost-d">撮影場所への<b>クリエイター交通費</b>（実費）と、現場でご準備いただくもの（小道具・飲食物等）がある場合は<b>お客様のご負担</b>となります。</div>
+        </div>
+      </div>
+      <div class="cost-card reveal d3">
+        <div class="cost-hd ch-perf">成果報酬（再生課金）</div>
+        <div class="cost-bd">
+          <div class="cost-ico">📈</div>
+          <div class="cost-t">再生数に応じた<br>成果報酬のみ</div>
+          <div class="cost-d">月内の総再生数×<b>6円</b>（税抜）がお支払い金額。合計1万再生未満の月は<b>請求0円</b>。上限あり。</div>
+        </div>
+      </div>
+    </div>
+    <div class="cost-sum reveal">
+      <div class="cost-sum-ico">💡</div>
+      <div>
+        <h3>つまり、リスクは限りなくゼロ</h3>
+        <p>初期費用なし・固定費用なし・成果が出なければ請求なし。<span class="hl">実際に発生するのは、撮影時の交通費等の実費と、再生数に比例した成果報酬のみ。</span>従来型のSNS代行と比べ、圧倒的に低リスクでスタートできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SUPPORT ══ -->
+<section class="sec sup-bg">
+  <div class="si">
+    <p class="slabel reveal">SYSTEM</p>
+    <h2 class="stitle reveal">導入後も安心！<span class="ac">充実のサポート体制</span></h2>
+    <div class="sup-list">
+      <div class="sup-item reveal">
+        <div>
+          <div class="sup-badge">SUPPORT 1</div>
+          <h3>運用戦略を最適化するため、<br>事前に綿密なヒアリングを実施</h3>
+        </div>
+        <p>会社・サービス内容、ターゲット情報、競合他社との比較など、詳細なヒアリングシートをもとに貴社に最適な運用戦略をご提案します。</p>
+      </div>
+      <div class="sup-item reveal">
+        <div>
+          <div class="sup-badge">SUPPORT 2</div>
+          <h3>動画の目的に沿った<br>台本を制作！</h3>
+        </div>
+        <p>動画の目的・ターゲット・想定シナリオを踏まえた台本を専任クリエイターが作成。撮影前に内容を共有し、スムーズな制作を実現します。</p>
+      </div>
+      <div class="sup-item reveal">
+        <div>
+          <div class="sup-badge">SUPPORT 3</div>
+          <h3>月次分析レポートをもとに、<br>運用改善を継続的に実施</h3>
+        </div>
+        <p>再生数・エンゲージメント・フォロワー推移などを毎月レポート化。良かった動画・改善点を分析し次月の運用に反映します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COUNT ══ -->
+<section class="sec cnt-bg">
+  <div class="si">
+    <p class="slabel reveal">ABOUT</p>
+    <h2 class="stitle reveal"><span class="ac">再生数カウント</span>について</h2>
+    <div class="cnt-note reveal">
+      <b>最終投稿日から5営業日後</b>に、その月の10本分の再生数をカウントし、<br>成果に応じた料金をご請求します。
+    </div>
+    <div class="cnt-layout">
+      <div class="cnt-box reveal">
+        <h3>計測ルール</h3>
+        <table class="rtbl">
+          <tr><td>計測締め日</td><td>月末、または最終投稿日から5営業日後</td></tr>
+          <tr><td>請求タイミング</td><td>計測期間終了後</td></tr>
+        </table>
+        <div class="fml-box">
+          料金計算方法<br>
+          <div class="fml">計測期間内の総再生数 × 6円 ＝ お支払い金額</div>
+        </div>
+      </div>
+      <div class="cnt-box reveal">
+        <h3>スケジュール例（当月5日投稿開始の場合）</h3>
+        <div class="cal-flow">
+          <div class="cal-step hi">
+            <div class="cal-day">5日</div>
+            <div class="cal-lbl">初回投稿<br>カウント開始</div>
+          </div>
+          <div class="cal-arr">→</div>
+          <div class="cal-step">
+            <div class="cal-day">月末</div>
+            <div class="cal-lbl">10本目投稿<br>完了</div>
+          </div>
+          <div class="cal-arr">→</div>
+          <div class="cal-step">
+            <div class="cal-day">翌月5日</div>
+            <div class="cal-lbl">締め日<br>カウント終了</div>
+          </div>
+          <div class="cal-arr">→</div>
+          <div class="cal-step hi">
+            <div class="cal-day">翌月末</div>
+            <div class="cal-lbl">請求<br>お支払い</div>
+          </div>
+        </div>
+        <div class="cal-note">
+          <b>※</b> 最終投稿日から5営業日後を締め日として計測します。<br>
+          <b>※</b> 合計再生数が1万未満の場合、その月の請求は0円となります。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASES ══ -->
+<section class="sec cas-bg">
+  <div class="si">
+    <p class="slabel reveal">CASES</p>
+    <h2 class="stitle reveal">実績</h2>
+    <div class="cas-grid">
+      <div class="cas-card reveal d1">
+        <span class="cas-badge">Case 01</span>
+        <div class="cas-name">myufullOospa 様</div>
+        <div class="cas-tag">#エステサロン　#集客・購買</div>
+        <ul class="cas-pts">
+          <li>運用期間：3ヶ月</li>
+          <li>3ヶ月でフォロワー<b>5,000人</b></li>
+          <li>1ヶ月でLINE友達登録<b>800人</b>追加</li>
+          <li>初月から3本に1本は<b>10万再生</b>超え</li>
+        </ul>
+        <div class="cas-res">
+          <div class="cas-res-lbl">投資対効果（貢献売上÷弊社報酬）</div>
+          <div class="cas-res-num">114<span class="u">%増</span></div>
+        </div>
+      </div>
+      <div class="cas-card reveal d2">
+        <span class="cas-badge">Case 02</span>
+        <div class="cas-name">大森矯正歯科 様</div>
+        <div class="cas-tag">#歯列矯正歯科　#認知拡大・売上増加</div>
+        <ul class="cas-pts">
+          <li>運用期間：12ヶ月</li>
+          <li>最高再生回数<b>84万再生</b></li>
+          <li>初月から継続的<b>2〜3名の集客</b>に成功</li>
+          <li>専門性と信頼感を重視した情報発信</li>
+        </ul>
+        <div class="cas-res">
+          <div class="cas-res-lbl">投資対効果（貢献売上÷弊社報酬）</div>
+          <div class="cas-res-num">226<span class="u">%増</span></div>
+        </div>
+      </div>
+      <div class="cas-card reveal d1">
+        <span class="cas-badge">Case 03</span>
+        <div class="cas-name">株式会社AllGate 様</div>
+        <div class="cas-tag">#営業会社　#採用</div>
+        <ul class="cas-pts">
+          <li>運用期間：6ヶ月</li>
+          <li>最高再生回数<b>60万回再生</b></li>
+          <li>初月DM応募40件・離職率低下</li>
+          <li>インターン採用合計<b>20名</b>程度</li>
+        </ul>
+        <div class="cas-res">
+          <div class="cas-res-lbl">継続的にインターン採用</div>
+          <div class="cas-res-num">月2<span class="u">〜</span>3<span class="u">名</span></div>
+        </div>
+      </div>
+      <div class="cas-card reveal d2">
+        <span class="cas-badge">Case 04</span>
+        <div class="cas-name">株式会社ビーヘルス 様</div>
+        <div class="cas-tag">#介護施設　#採用</div>
+        <ul class="cas-pts">
+          <li>運用期間：6ヶ月</li>
+          <li>フォロワー数<b>2,131名</b></li>
+          <li>最高再生回数<b>34万再生</b></li>
+          <li>TikTokを含む動線設計を実施</li>
+        </ul>
+        <div class="cas-res">
+          <div class="cas-res-lbl">採用応募がない状態から</div>
+          <div class="cas-res-num">2<span class="u">名の応募に成功</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FLOW ══ -->
+<section class="sec">
+  <div class="si">
+    <p class="slabel reveal">FLOW</p>
+    <h2 class="stitle reveal">サービス提供の<span class="ac">流れ</span></h2>
+    <div class="flo-list">
+      <div class="flo-item reveal"><div class="flo-nc"><div class="flo-cir">01</div><div class="flo-ln"></div></div><div></div><div class="flo-bw"><h3>キックオフMTG</h3><p>目的、ターゲット、制作イメージ、想定スケジュール、公開先、現状の戦略や撮影場所、出演者などコンテンツ制作に関する内容をお聞きします。</p></div></div>
+      <div class="flo-item reveal"><div class="flo-nc"><div class="flo-cir">02</div><div class="flo-ln"></div></div><div></div><div class="flo-bw"><h3>戦略提案MTG</h3><p>ヒアリングした内容に基づき、運用戦略、コンセプトの設計方針、企画の概要案・動画活用イメージ・スケジュールイメージ等をご提案します。</p></div></div>
+      <div class="flo-item reveal"><div class="flo-nc"><div class="flo-cir">03</div><div class="flo-ln"></div></div><div></div><div class="flo-bw"><h3>企画台本作成</h3><p>ご提案した戦略に問題がなければ、撮影日までに台本の作成を実施いたします。</p></div></div>
+      <div class="flo-item reveal"><div class="flo-nc"><div class="flo-cir">04</div><div class="flo-ln"></div></div><div></div><div class="flo-bw"><h3>撮影</h3><p>事前に共有した台本をもとに撮影を実施します。月に1回、2〜4時間程度ご協力いただきます。</p></div></div>
+      <div class="flo-item reveal"><div class="flo-nc"><div class="flo-cir">05</div><div class="flo-ln"></div></div><div></div><div class="flo-bw"><h3>編集・投稿</h3><p>撮影した素材を設定したスケジュールに沿って編集〜投稿いたします。編集完了後ご確認いただき問題がなければ投稿します。</p></div></div>
+      <div class="flo-item reveal"><div class="flo-nc"><div class="flo-cir">06</div></div><div></div><div class="flo-bw"><h3>分析・改善</h3><p>公開後、数値の計測とコンテンツの分析結果をレポートします。お客様アカウントへの公開作業にも対応可能です。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SCHEDULE ══ -->
+<section class="sec sch-bg">
+  <div class="si">
+    <p class="slabel reveal">SCHEDULE</p>
+    <h2 class="stitle reveal">スケジュールについて</h2>
+    <div class="sch-block reveal">
+      <div class="sch-btitle">ご契約から投稿開始まで</div>
+      <div class="sch-tl">
+        <div class="sch-nd"><div class="sch-ico">🤝</div><div class="sch-lbl">ご契約</div></div>
+        <div class="sch-con"><div class="sch-ln"></div><div class="sch-dtag">7日後</div></div>
+        <div class="sch-nd"><div class="sch-ico">👥</div><div class="sch-lbl">キックオフMTG<br>チーム編成</div></div>
+        <div class="sch-con"><div class="sch-ln"></div><div class="sch-dtag">14日後</div></div>
+        <div class="sch-nd"><div class="sch-ico">📊</div><div class="sch-lbl">戦略提案MTG</div></div>
+        <div class="sch-con"><div class="sch-ln"></div><div class="sch-dtag">25日後</div></div>
+        <div class="sch-nd"><div class="sch-ico">🎥</div><div class="sch-lbl">撮影</div></div>
+        <div class="sch-con"><div class="sch-ln"></div><div class="sch-dtag">35日後</div></div>
+        <div class="sch-nd"><div class="sch-ico">✂️</div><div class="sch-lbl">編集<br>アカウント開設</div></div>
+        <div class="sch-con"><div class="sch-ln"></div><div class="sch-dtag">45日後</div></div>
+        <div class="sch-nd"><div class="sch-ico">📱</div><div class="sch-lbl">投稿開始</div></div>
+      </div>
+    </div>
+    <div class="sch-block reveal">
+      <div class="sch-btitle">投稿開始からお支払いまで</div>
+      <div class="sch-twrap">
+        <table class="sch-tbl">
+          <thead><tr><th style="text-align:left;">パターン</th><th>投稿開始</th><th>投稿終了</th><th>計測日</th><th>レポート</th><th>お支払い</th></tr></thead>
+          <tbody>
+            <tr><td>1〜15日に投稿開始<br><span style="color:var(--pink);font-size:14px;font-weight:900;">当月末〆 → 翌月末支払い</span></td><td>1〜15日</td><td>当月末</td><td>翌月5日</td><td>翌月10日</td><td class="pay">翌月末</td></tr>
+            <tr><td>16〜31日に投稿開始<br><span style="color:var(--pink);font-size:14px;font-weight:900;">翌月15日〆 → 翌月末支払い</span></td><td>16〜31日</td><td>翌月15日</td><td>翌月20日</td><td>翌月25日</td><td class="pay">翌月末</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section class="sec">
+  <div class="si">
+    <p class="slabel reveal">CUSTOMER REVIEWS</p>
+    <h2 class="stitle reveal"><span class="ac">お客様からの声</span></h2>
+    <div class="rev-grid">
+      <div class="rev-card reveal d1">
+        <div class="rev-t">安価な料金設定で依頼しやすい！</div>
+        <div class="rev-f">人材業界　東京</div>
+        <div class="rev-b">他社だと金額的に手が出しづらい中、安価な料金体系に興味を持ちました。サポートも充実しており、安心しながらご支援いただくことができました！費用にリスクがないので今後も継続したいと思います！</div>
+      </div>
+      <div class="rev-card reveal d2">
+        <div class="rev-t">安価な料金設定で依頼しやすい！</div>
+        <div class="rev-f">製造業界　名古屋</div>
+        <div class="rev-b">TikTokに興味はありましたが費用感と工数がネックでした。安価な料金設定なので試してみたところ、自社は結果を確認するだけで工数もかからず、クリエイターさんも丁寧に対応してくれるので安心して利用できています！</div>
+      </div>
+      <div class="rev-card reveal d3">
+        <div class="rev-t">安価な料金設定で依頼しやすい！</div>
+        <div class="rev-f">飲食業界　千葉</div>
+        <div class="rev-b">同業他社がTikTokで求職者を集めていて興味を持ちました。担当のクリエイターの方に6か月間二人三脚でサポートしてもらい、自社の認知を広めることができ、1名の採用も達成できました！</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="sec faq-bg">
+  <div class="si">
+    <p class="slabel reveal">Q&amp;A</p>
+    <h2 class="stitle reveal">よくある<span class="ac">ご質問</span></h2>
+    <div class="faq-grid">
+      <div class="faq-card reveal d1"><div class="faq-q">追加料金が発生することはありますか？</div><div class="faq-a">一回の撮影につき、一律1,000円いただいております。また、撮影場所によっては別途交通費などの実費を請求させていただく場合がございます。</div></div>
+      <div class="faq-card reveal d2"><div class="faq-q">サービス丸ごとではなく一部業務のみの依頼も可能ですか？</div><div class="faq-a">はい、例えばクリエイティブ撮影・編集のみご提供することも可能です。</div></div>
+      <div class="faq-card reveal d1"><div class="faq-q">依頼から運用開始までどのくらいの期間がかかりますか？</div><div class="faq-a">運用開始から1カ月前にはご依頼いただけますと余裕を持ったスケジュールで実施が可能です。お急ぎの場合は今すぐご相談ください。</div></div>
+      <div class="faq-card reveal d2"><div class="faq-q">予算に合わせて業務内容のカスタマイズは可能ですか？</div><div class="faq-a">はい。先にご予算感〜現状のヒアリングを行わせて頂き、貴社に最適なプランをご提案させていただきます。</div></div>
+      <div class="faq-card reveal d1"><div class="faq-q">SNSマーケティングで期待できる効果はなんですか？</div><div class="faq-a">商品・ブランドの認知拡大、ブランディング、採用、販売促進を主な運用目的とされる企業様が多いです。</div></div>
+      <div class="faq-card reveal d2"><div class="faq-q">依頼した場合、担当者はどの程度工数削減が可能ですか？</div><div class="faq-a">企画立案〜撮影編集〜投稿〜効果検証までワンストップで弊社内で業務いたします。投稿内容の確認など月数回の確認作業のみでアカウント運用が可能です。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta">
+  <p class="cta-sub reveal">集客・採用を成功させるため、</p>
+  <h2 class="cta-main reveal">本気でサポートさせていただきます。</h2>
+  <p class="cta-sub2 reveal">後悔させません！</p>
+  <div class="cta-ln reveal"></div>
+</section>
+
+<footer>© 2025 H2technology株式会社 All Rights Reserved.</footer>
+
+<script>
+/* Particles */
+(function(){
+  const w=document.getElementById('ptc');
+  const cols=['rgba(255,45,85,','rgba(0,188,212,','rgba(255,255,255,'];
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const s=Math.random()*7+3;
+    const c=cols[Math.floor(Math.random()*cols.length)];
+    p.style.cssText=`left:${Math.random()*100}%;bottom:-12px;width:${s}px;height:${s}px;background:${c}${(Math.random()*.5+.25)});animation-duration:${Math.random()*14+10}s;animation-delay:${Math.random()*12}s;`;
+    w.appendChild(p);
+  }
+})();
+
+/* Scroll Reveal */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Counter */
+function counter(el,to,sfx=''){
+  const unit=el.querySelector('.u');
+  const html=unit?unit.outerHTML:'';
+  let v=0;const step=to/55;
+  const t=setInterval(()=>{
+    v+=step; if(v>=to){v=to;clearInterval(t);}
+    el.innerHTML=Math.floor(v)+sfx+html;
+  },18);
+}
+const sio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const raw=parseInt(el.textContent.replace(/[^0-9]/g,''));
+      counter(el,raw);
+      sio.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.hstat-num').forEach(el=>sio.observe(el));
+
+/* Bar animate */
+document.querySelectorAll('.cmp-bar').forEach(b=>{
+  b.style.height='0';
+  b.style.transition='height .95s cubic-bezier(.22,1,.36,1)';
+});
+const bio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const b=e.target;
+      b.style.height=b.classList.contains('bar-big')?'250px':'76px';
+      bio.unobserve(b);
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.cmp-bar').forEach(b=>bio.observe(b));
+</script>
+</body>
+</html>
